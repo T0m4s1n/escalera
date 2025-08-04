@@ -26,11 +26,16 @@ export default function Slide({ startPosition, endPosition, boardSize }: SlidePr
   const startPos = getGridPosition(startPosition);
   const endPos = getGridPosition(endPosition);
 
-  // Calculate slide properties (updated for new square size)
-  const startX = startPos.col * 72 + 36; // 72px = square width + gap, 36 = center
-  const startY = startPos.row * 72 + 36;
-  const endX = endPos.col * 72 + 36;
-  const endY = endPos.row * 72 + 36;
+  // Calculate slide properties with correct positioning
+  // Account for padding (16px) + square size (64px) + gap (8px)
+  const SQUARE_SIZE = 64; // w-16 h-16
+  const GAP_SIZE = 8;     // gap-2
+  const BOARD_PADDING = 16; // p-4
+  
+  const startX = startPos.col * (SQUARE_SIZE + GAP_SIZE) + SQUARE_SIZE / 2 + BOARD_PADDING;
+  const startY = startPos.row * (SQUARE_SIZE + GAP_SIZE) + SQUARE_SIZE / 2 + BOARD_PADDING;
+  const endX = endPos.col * (SQUARE_SIZE + GAP_SIZE) + SQUARE_SIZE / 2 + BOARD_PADDING;
+  const endY = endPos.row * (SQUARE_SIZE + GAP_SIZE) + SQUARE_SIZE / 2 + BOARD_PADDING;
 
   const length = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
   const angle = Math.atan2(endY - startY, endX - startX) * (180 / Math.PI);

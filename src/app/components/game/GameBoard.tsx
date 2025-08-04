@@ -3,9 +3,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import GameSquare from './GameSquare';
-import GamePiece from './GamePiece';
-import Ladder from './Ladder';
-import Slide from './Slide';
 
 interface Player {
   id: number;
@@ -21,31 +18,9 @@ interface GameBoardProps {
   onSquareClick?: (position: number) => void;
 }
 
-// Predefined ladders and slides positions
-const LADDERS = [
-  { start: 1, end: 38 },
-  { start: 4, end: 14 },
-  { start: 9, end: 31 },
-  { start: 21, end: 42 },
-  { start: 28, end: 84 },
-  { start: 36, end: 44 },
-  { start: 51, end: 67 },
-  { start: 71, end: 91 },
-  { start: 80, end: 100 }
-];
-
-const SLIDES = [
-  { start: 98, end: 78 },
-  { start: 95, end: 75 },
-  { start: 93, end: 73 },
-  { start: 87, end: 24 },
-  { start: 64, end: 60 },
-  { start: 62, end: 19 },
-  { start: 56, end: 53 },
-  { start: 49, end: 11 },
-  { start: 48, end: 26 },
-  { start: 16, end: 6 }
-];
+// Ladders and slides temporarily removed
+// const LADDERS = [];
+// const SLIDES = [];
 
 export default function GameBoard({ players, currentPlayerIndex, onSquareClick }: GameBoardProps) {
   // Create the board squares (1-100, but displayed as 10x10 grid)
@@ -66,9 +41,9 @@ export default function GameBoard({ players, currentPlayerIndex, onSquareClick }
         // Find players on this square
         const playersOnSquare = players.filter(player => player.position === squareNumber);
         
-        // Check if this square has a ladder or slide
-        const ladder = LADDERS.find(l => l.start === squareNumber);
-        const slide = SLIDES.find(s => s.start === squareNumber);
+        // Check if this square has a ladder or slide (temporarily disabled)
+        const ladder = null; // LADDERS.find(l => l.start === squareNumber);
+        const slide = null;  // SLIDES.find(s => s.start === squareNumber);
         
         rowSquares.push(
           <GameSquare
@@ -112,28 +87,10 @@ export default function GameBoard({ players, currentPlayerIndex, onSquareClick }
           {createBoard()}
         </div>
 
-        {/* Render Ladders */}
-        {LADDERS.map((ladder, index) => (
-          <Ladder
-            key={`ladder-${index}`}
-            startPosition={ladder.start}
-            endPosition={ladder.end}
-            boardSize={10}
-          />
-        ))}
-
-        {/* Render Slides */}
-        {SLIDES.map((slide, index) => (
-          <Slide
-            key={`slide-${index}`}
-            startPosition={slide.start}
-            endPosition={slide.end}
-            boardSize={10}
-          />
-        ))}
+        {/* Ladders and slides temporarily removed */}
       </div>
 
-      {/* Game Legend */}
+      {/* Simple Game Legend */}
       <div className="mt-4 flex justify-center space-x-6 text-sm font-medium text-amber-700">
         <div className="flex items-center space-x-2 bg-white/50 px-3 py-1 rounded-lg">
           <div className="w-4 h-4 bg-green-200 border border-green-400 rounded"></div>
@@ -142,14 +99,6 @@ export default function GameBoard({ players, currentPlayerIndex, onSquareClick }
         <div className="flex items-center space-x-2 bg-white/50 px-3 py-1 rounded-lg">
           <div className="w-4 h-4 bg-yellow-200 border border-yellow-400 rounded"></div>
           <span>Meta</span>
-        </div>
-        <div className="flex items-center space-x-2 bg-white/50 px-3 py-1 rounded-lg">
-          <div className="w-4 h-1 bg-amber-600 rounded"></div>
-          <span>Escalera</span>
-        </div>
-        <div className="flex items-center space-x-2 bg-white/50 px-3 py-1 rounded-lg">
-          <div className="w-4 h-1 bg-red-500 rounded"></div>
-          <span>Tobogán</span>
         </div>
       </div>
     </motion.div>
